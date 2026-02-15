@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy birthday, Jefferson! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f3e8 0%, #fde9d0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .birthday-card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 56px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.15),
+                        0 0 0 2px rgba(255, 245, 235, 0.6);
+            padding: 48px 36px;
+            border: 1px solid #fff8f0;
+            transition: all 0.3s ease;
+        }
+
+        .confetti-sparkle {
+            font-size: 48px;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 8px;
+            color: #d9784d;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #bd5a2b, #9b3d1f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            text-shadow: 4px 4px 0 #ffeee3;
+        }
+
+        .birthday-badge {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 16px 0 24px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #7b4d2e;
+            border: 1px solid #ffdbbf;
+            box-shadow: 0 4px 8px #f0d2b8;
+        }
+
+        .personal-message {
+            background: #faead8;
+            padding: 30px 28px;
+            border-radius: 48px;
+            margin: 32px 0;
+            border: 2px dashed #f7b889;
+            text-align: center;
+        }
+
+        .personal-message p {
+            font-size: 1.5rem;
+            color: #3f280e;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .personal-message .signature {
+            margin-top: 24px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #a15d38;
+            font-weight: 600;
+        }
+
+        .wishes-section {
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 36px 28px;
+            border: 1px solid #ffe3cd;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #7b4d2e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 28px 0 40px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #935e38;
+            font-size: 1.1rem;
+            padding-left: 8px;
+        }
+
+        input, textarea {
+            padding: 18px 22px;
+            border-radius: 34px;
+            border: 2px solid #f3cdb2;
+            background: #fffcf5;
+            font-size: 1.1rem;
+            transition: 0.15s;
+            outline: none;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #e6965a;
+            box-shadow: 0 0 0 4px #fde4cf;
+        }
+
+        button {
+            background: #f3b587;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+            padding: 18px 28px;
+            border-radius: 200px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 0 #b16834, 0 10px 20px #e5b68e;
+            border: 2px solid #ffdec6;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #fdc29b;
+            transform: scale(1.02);
+            box-shadow: 0 6px 0 #b16834, 0 14px 28px #d49662;
+        }
+
+        .wishes-list {
+            margin-top: 40px;
+            background: #fff6e9;
+            border-radius: 40px;
+            padding: 32px 26px;
+        }
+
+        .wishes-list h3 {
+            font-size: 1.8rem;
+            color: #673f20;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #wishesContainer {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .single-wish {
+            background: white;
+            padding: 20px 26px;
+            border-radius: 34px;
+            border-left: 10px solid #f7b07c;
+            box-shadow: 0 4px 12px #ebd5bf;
+        }
+
+        .wish-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #934f26;
+            margin-bottom: 6px;
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            color: #2e1f13;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .empty-wishes {
+            color: #b2947a;
+            font-style: italic;
+            text-align: center;
+            padding: 28px;
+            font-size: 1.3rem;
+            background: #f7e5d6;
+            border-radius: 60px;
+        }
+
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            color: #b2937a;
+            font-size: 1rem;
+        }
+
+        .emoji-big {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="birthday-card">
+    <div class="confetti-sparkle">🎈 🎂 🎈</div>
+    
+    <!-- JEFFERSON’S birthday headline -->
+    <h1>Happy Birthday<br>Jefferson! 🥳</h1>
+
+    <div class="birthday-badge">
+        <span class="badge">🎁 celebrate Jefferson</span>
+        <span class="badge">🎂 another year around the sun</span>
+        <span class="badge">✨ special day</span>
+    </div>
+
+    <!-- Personal message area — just for Jefferson -->
+    <div class="personal-message">
+        <p>
+            🎉 A very happy birthday to you, Jefferson! <br>
+            May your day be filled with laughter, love, and everything you wish for.<br>
+            You deserve the biggest slice of cake and the happiest moments! 🍰
+        </p>
+        <div class="signature">— from everyone who adores you 💫</div>
+    </div>
+
+    <!-- Wishes section: friends sign here -->
+    <div class="wishes-section">
+        <h2>✍️ leave a birthday wish for Jefferson</h2>
+        
+        <div class="wish-form">
+            <div class="form-row">
+                <label for="nameInput">your name</label>
+                <input type="text" id="nameInput" placeholder="e.g., Alex" autocomplete="off">
+            </div>
+            <div class="form-row">
+                <label for="wishInput">your wish / message</label>
+                <textarea id="wishInput" rows="3" placeholder="Happy birthday, Jefferson! ..."></textarea>
+            </div>
+            <button id="addWishBtn">💬 send birthday wish</button>
+        </div>
+
+        <!-- list of wishes from friends -->
+        <div class="wishes-list">
+            <h3>💝 birthday messages</h3>
+            <div id="wishesContainer">
+                <!-- static example wishes will be inserted via js, but we keep a default message if empty -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ✨ made with love — for Jefferson’s birthday ✨
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // JEFFERSON's birthday guestbook — pure HTML/CSS/JS, no backend, but wishes persist in localStorage
+
+        // ---- personal wishes for Jefferson (pre-filled examples with his name) ----
+        const STORAGE_KEY = 'jefferson_birthday_wishes';
+
+        // get wishes from localStorage or use sweet default ones
+        function loadWishes() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    console.warn('invalid localStorage, reset');
+                }
+            }
+            // default heartfelt wishes, all about Jefferson's birthday
+            return [
+                { name: 'Maya', text: 'Happy birthday Jefferson! Hope your day is as awesome as you are!' },
+                { name: 'Grandma', text: 'Happy birthday, dear Jefferson! Sending you the biggest hug today.' },
+                { name: 'Chris', text: 'Jefferson! Have a blast on your birthday. Let’s celebrate soon!' },
+                { name: 'Sam', text: 'Another year older, another year cooler. Happy bday Jefferson 🎂' }
+            ];
+        }
+
+        // render wishes inside container
+        const wishesContainer = document.getElementById('wishesContainer');
+        const nameInput = document.getElementById('nameInput');
+        const wishInput = document.getElementById('wishInput');
+        const addBtn = document.getElementById('addWishBtn');
+
+        let wishes = loadWishes();
+
+        function saveWishes() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+        }
+
+        function renderWishes() {
+            if (!wishesContainer) return;
+
+            if (wishes.length === 0) {
+                wishesContainer.innerHTML = `<div class="empty-wishes">✨ be the first to leave a birthday wish for Jefferson! ✨</div>`;
+                return;
+            }
+
+            // build html for all wishes
+            let htmlString = '';
+            wishes.slice().reverse().forEach(w => {  // show newest first (more exciting)
+                // escape basic to avoid XSS (we trust input but just in case)
+                const safeName = escapeHtml(w.name) || 'Anonymous';
+                const safeText = escapeHtml(w.text);
+                htmlString += `
+                    <div class="single-wish">
+                        <div class="wish-name">💬 ${safeName}</div>
+                        <div class="wish-text">${safeText}</div>
+                    </div>
+                `;
+            });
+            wishesContainer.innerHTML = htmlString;
+        }
+
+        // simple escape function
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // add new wish
+        function addWishHandler() {
+            const name = nameInput.value.trim();
+            const text = wishInput.value.trim();
+
+            if (!name || !text) {
+                alert('💡 please enter both your name and a birthday wish for Jefferson!');
+                return;
+            }
+
+            // add wish
+            wishes.push({ name: name, text: text });
+            saveWishes();
+            renderWishes();
+
+            // clear inputs
+            nameInput.value = '';
+            wishInput.value = '';
+
+            // small animation / feedback
+            addBtn.style.transform = 'scale(0.98)';
+            setTimeout(() => addBtn.style.transform = '', 150);
+
+            // optionally scroll to new wish (but container will show it)
+        }
+
+        // event listener
+        addBtn.addEventListener('click', addWishHandler);
+
+        // allow pressing Enter in textarea to send? (convenient)
+        wishInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();  // avoid newline inside textarea
+                addWishHandler();
+            }
+        });
+
+        // initial render
+        renderWishes();
+
+        // everything is Jefferson focused. Also add a small extra: change page title
+        document.title = 'Happy Birthday Jefferson 🎂';
+        
+        // optional: add a reset button hidden? but not needed. 
+        // We could include a small admin "clear" but better not confuse
+        // But if you ever want to reset wishes (for demo), uncomment next line:
+        // window.resetDemo = function() { localStorage.removeItem(STORAGE_KEY); wishes = loadWishes(); renderWishes(); };
+    })();
+</script>
+
+<!-- tiny extra style for responsiveness -->
+<style>
+    @media (max-width: 550px) {
+        .birthday-card { padding: 30px 20px; }
+        h1 { font-size: 2.5rem; }
+        .personal-message p { font-size: 1.2rem; }
+        button { font-size: 1.3rem; padding: 16px; }
+    }
+</style>
+
+</body>
+</html>
